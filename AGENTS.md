@@ -6,4 +6,6 @@ Keep each behavior with the code that owns it. Name functions for the operation 
 
 Verify the behavior affected by a change and record the commands and results needed to assess it.
 
-Use a Task when work needs to continue across sessions or be handed off. Keep its goal, current findings, next action and final result in one editable document. Link detailed evidence instead of copying command transcripts. Each Task has its own status; optional parent and dependency links describe relationships. `docs/BOARD.md` provides an optional overview.
+Use one editable Task for work that continues across sessions or changes hands. Keep its goal, current findings and next action together. For blocked work, record what would allow it to resume. Link supporting evidence and record the final result. At handoff, give the next contributor the document link or its Task ID.
+
+Each Task has its own status. Parent and dependency links are optional, as is the overview in `docs/BOARD.md`.
