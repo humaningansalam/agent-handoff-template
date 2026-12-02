@@ -1,3 +1,3 @@
 # Repositories
 
-For a project with multiple repositories, record their purpose, location, and relevant contribution instructions here.
+If the product lives outside this workspace or spans repositories, link to each product checkout and its contribution instructions.
