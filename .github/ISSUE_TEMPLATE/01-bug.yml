@@ -1,19 +1,19 @@
-name: Document problem
-description: A starting document or example is unclear or incorrect.
+name: Bug report
+description: Report a problem you encountered using the project or following its instructions.
 labels: ["bug"]
 body:
   - type: textarea
     id: behavior
     attributes:
-      label: Problem and expected result
-      description: Identify the document or example, what it says, and what needs to change.
+      label: Actual and expected result
+      description: What did you try, what happened, and what did you expect?
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Example
-      description: Show the relevant passage or how the guidance affected a project.
+      label: Steps to reproduce
+      description: Give the steps or link to the passage that led to the problem.
   - type: textarea
     id: context
     attributes:

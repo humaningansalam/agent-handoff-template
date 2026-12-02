@@ -1,10 +1,10 @@
 ## Change
 
-<!-- Explain the problem and the resulting guidance. -->
+<!-- What problem does this change solve, and how? -->
 
-## Review
+## Verification
 
-<!-- Record the documents, links or examples you checked and what you found. -->
+<!-- Which checks did you run or examples did you try, and what was the result? -->
 
 ## Related work
 

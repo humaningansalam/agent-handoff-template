@@ -12,4 +12,4 @@ Copy only the documents the project needs, and replace their starter text with a
 
 ## Contribute
 
-The issue and pull request forms in `.github/` are for changes to these starting documents. See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for changes to these starting documents.
