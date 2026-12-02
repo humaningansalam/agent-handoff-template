@@ -1,12 +1,12 @@
 name: Improvement
-description: Describe a project authoring problem and the result you need.
+description: Suggest a change that would help you accomplish a specific task.
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
       label: Problem and desired result
-      description: Give a concrete example of the guidance or document that should improve.
+      description: What are you trying to do, and what would the change let you do?
     validations:
       required: true
   - type: textarea
