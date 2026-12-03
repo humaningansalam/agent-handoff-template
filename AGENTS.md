@@ -1,11 +1,11 @@
 # Working in this project
 
-In the product checkout, read the requirements and contribution instructions for the change. Locate the implementation and the test or check for the requested behavior. Follow the project's build and delivery steps.
+Start with `docs/README.md`, `docs/PRD.md`, `docs/architecture/overview.md`, and `docs/REPOS.md`. Then read the selected product repository's README and contribution instructions before changing its code. Product code belongs in a registered checkout under `repos/` or another path named in the repository map; workspace documents do not replace repository-local documentation.
 
-Keep each behavior with the code that owns it. Name functions for the operation they perform and variables for the data they hold. Share an implementation when callers need the same behavior.
+Keep each behavior with the code that owns it. Name functions for the operation they perform and variables for the data they hold. Share an implementation only when callers need the same behavior. Use the project's existing formatter, build, test, and delivery commands.
 
-Verify the behavior affected by a change and record the commands and results needed to assess it.
+Verify the behavior affected by a change and record the commands and results needed to assess it. Do not describe an unrun or skipped check as passing.
 
-Use one editable Task for work that continues across sessions or changes hands. Keep the goal in the Task. Update the result and next action in its handoff (`## Handoff` with repoctl). Record or revise the current blocker in the same Task, using `task block <ID> --reason <text>` with repoctl. Name the product checkout and starting file or test when known. Link the evidence and share the Task link or its ID and owning workspace.
+Use one editable Task for work that continues across sessions or changes hands. Keep its goal, current findings, decisions, result, and next action in that document. Put the resumable next action in `## Handoff`; record a current blocker with `task block <ID> --reason <text>`. Parent and dependency links are optional and do not control another Task's lifecycle.
 
-Each Task has its own status. Parent and dependency links are optional, as is the overview in `docs/BOARD.md`.
+Create Knowledge only for a reusable fact, decision, or explanation with useful source citations. Do not copy ordinary Task history into Knowledge. `docs/BOARD.md` is an optional overview, not a second status database.
