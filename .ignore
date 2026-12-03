@@ -1,2 +1,3 @@
-# Keep product checkouts visible to source-search tools.
+# Keep nested product checkouts visible to search tools while Git ignores them.
 !/repos/
+!/repos/**

@@ -1,0 +1,8 @@
+---
+description: Route agent instructions to the shared project contract
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+Read root `AGENTS.md` first. If another instruction file conflicts with it, `AGENTS.md` wins.

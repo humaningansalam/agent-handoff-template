@@ -1,6 +1,6 @@
 # Working in this project
 
-Start with `docs/README.md`, `docs/PRD.md`, `docs/architecture/overview.md`, and `docs/REPOS.md`. Then read the selected product repository's README and contribution instructions before changing its code. Product code belongs in a registered checkout under `repos/` or another path named in the repository map; workspace documents do not replace repository-local documentation.
+Use `docs/README.md` as the workspace map. For product work, read the current requirements in `docs/PRD.md`, locate the selected checkout through `docs/REPOS.md`, and then follow that repository's README and contribution instructions. Read architecture, specifications, decisions, research, evidence, or workflows when they are relevant to the change; do not open every document by default. Product code belongs in a registered checkout under `repos/` or another path named in the repository map.
 
 Keep each behavior with the code that owns it. Name functions for the operation they perform and variables for the data they hold. Share an implementation only when callers need the same behavior. Use the project's existing formatter, build, test, and delivery commands.
 

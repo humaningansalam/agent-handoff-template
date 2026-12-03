@@ -1,13 +1,21 @@
 # Agent Handoff Template
 
-A complete starter workspace for product work that may span repositories, sessions, or agents. It contains project-control documents and a launcher for the separate [repoctl](https://github.com/humaningansalam/repoctl) runtime; it does not embed repoctl source code.
+A starter workspace with the basic structure for product work that may span repositories, sessions, or agents. It contains project-control documents and a launcher for the separate [repoctl](https://github.com/humaningansalam/repoctl) runtime; it does not embed repoctl source code.
 
 ## Workspace structure
 
 ```text
 .
+├── .cursor/rules/00-agent-os.mdc
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   └── PULL_REQUEST_TEMPLATE.md
+├── .gitignore
+├── .ignore
 ├── AGENTS.md
 ├── CLAUDE.md
+├── CONTRIBUTING.md
+├── LICENSE
 ├── README.md
 ├── scripts/
 │   └── repoctl
@@ -33,7 +41,11 @@ A complete starter workspace for product work that may span repositories, sessio
         └── code-quality.md
 ```
 
-`repos/` holds the actual product Git checkout or checkouts. The documents under `docs/` separate current requirements and architecture from detailed specifications, adopted decisions, investigations, verification evidence, work records, reusable conclusions, and repeated procedures. Remove any category the project will not use; do not fill it with generic examples.
+`repos/` holds the actual product Git checkout or checkouts. Git ignores their nested repository contents, while `.ignore` keeps them visible to compatible source-search tools. `docs/repoctl.json` starts with an empty repository list so the template repository itself is not mistaken for product code; `repo adopt` records real product checkouts.
+
+The documents under `docs/` separate current requirements and architecture from detailed specifications, adopted decisions, investigations, verification evidence, work records, reusable conclusions, and repeated procedures. Remove any category the project will not use; do not fill it with generic examples. `docs/tasks/` contains guidance rather than a fixed body template—repoctl creates each Task document when needed.
+
+`CLAUDE.md` and `.cursor/rules/00-agent-os.mdc` are thin adapters to `AGENTS.md`; keep project policy in `AGENTS.md` instead of duplicating it per agent tool. `.github/`, `CONTRIBUTING.md`, and `LICENSE` also maintain this template repository; adapt or replace them when creating a separately owned project.
 
 ## Start a project
 
