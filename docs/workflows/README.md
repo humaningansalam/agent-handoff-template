@@ -1,5 +1,5 @@
 # Workflows
 
-Store a workflow only for a repeated, risky, or order-sensitive procedure whose steps need to remain consistent across work. One-off instructions stay in the relevant Task or product documentation.
+Keep project procedures here when their steps need to remain consistent across repeated work, such as a release, migration, or recovery. Describe when a procedure applies, the actions to perform, and how to recognize its result.
 
-Start with [INDEX.md](INDEX.md) and open only a workflow that matches the current change.
+Link actual procedures from this page as the project develops them. One-off instructions stay with their Task, and general project guidance stays in [AGENTS.md](../../AGENTS.md).

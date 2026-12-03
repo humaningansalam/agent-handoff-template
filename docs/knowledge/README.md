@@ -1,10 +1,11 @@
 # Knowledge
 
-Knowledge is an independently authored fact, decision, invariant, or explanation worth reusing after the current Task ends. It is not an automatic copy of Task history.
+Knowledge records hold independently authored facts, decisions, or explanations worth reusing beyond the current Task. A Task keeps its own work history and result.
+
+Write the actual conclusion in a UTF-8 file, then use `knowledge add --claim-file <PATH>` through the [shared repoctl checkout](../../README.md#use-repoctl). For a sibling repoctl checkout, run this from the workspace root after substituting the file path:
 
 ```sh
-./scripts/repoctl knowledge add --workspace --claim "Reusable conclusion" --source docs/PRD.md --json
-./scripts/repoctl knowledge query --workspace "conclusion" --json
+../repoctl/scripts/repoctl --workspace-root . knowledge add --workspace --claim-file <CLAIM_FILE> --json
 ```
 
-Use sources that support the claim and applicability paths that identify where it matters. Add a replacement link when a later record corrects an earlier one. Do not create a Knowledge record merely because a Task was completed.
+Add `--source <PATH>` for a workspace-relative file that supports the claim. Sources are optional; choose them for their contents. `--applies-to <PATH>` identifies where the conclusion applies. Use `--replaces <ID>` when a new record corrects an earlier one, and `knowledge query` to find records for later work.
