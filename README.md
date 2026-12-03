@@ -1,66 +1,48 @@
 # Agent Handoff Template
 
-A starter workspace with the basic structure for product work that may span repositories, sessions, or agents. It contains project-control documents and a launcher for the separate [repoctl](https://github.com/humaningansalam/repoctl) runtime; it does not embed repoctl source code.
+A workspace starter for product requirements, repository locations, and work that continues across sessions or agents. The separate [repoctl](https://github.com/humaningansalam/repoctl) Git checkout provides Task operations and source navigation.
 
 ## Workspace structure
 
-```text
-.
-├── .cursor/rules/00-agent-os.mdc
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   └── PULL_REQUEST_TEMPLATE.md
-├── .gitignore
-├── .ignore
-├── AGENTS.md
-├── CLAUDE.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── README.md
-├── scripts/
-│   └── repoctl
-├── repos/
-│   └── README.md
-└── docs/
-    ├── README.md
-    ├── PRD.md
-    ├── REPOS.md
-    ├── BOARD.md
-    ├── repoctl.json
-    ├── architecture/overview.md
-    ├── specs/README.md
-    ├── adr/README.md
-    ├── research/README.md
-    ├── evidence/README.md
-    ├── archive/README.md
-    ├── tasks/README.md
-    ├── knowledge/README.md
-    └── workflows/
-        ├── README.md
-        ├── INDEX.md
-        └── code-quality.md
-```
+| Location | Purpose |
+| --- | --- |
+| `AGENTS.md` | Shared project instructions |
+| `CLAUDE.md`, `.cursor/rules/00-agent-os.mdc` | Agent tool entrypoints to the project instructions |
+| `repos/README.md` | Product checkout guidance |
+| `docs/README.md` | Workspace document map |
+| `docs/PRD.md` | Product problem, outcome, and acceptance criteria |
+| `docs/REPOS.md`, `docs/repoctl.json` | Repository map and registered repository identities |
+| `docs/BOARD.md` | Optional overview of work |
+| `docs/architecture/overview.md` | Current components, responsibilities, and flows |
+| `docs/specs/`, `docs/adr/`, `docs/research/` | Detailed specifications, adopted decisions, and investigations |
+| `docs/evidence/`, `docs/archive/` | Durable verification artifacts and historical material |
+| `docs/tasks/`, `docs/knowledge/`, `docs/workflows/` | Work records, reusable conclusions, and repeated procedures |
+| `.gitignore` | Runtime state and separate product checkouts excluded from workspace Git tracking |
+| `.github/`, `CONTRIBUTING.md`, `LICENSE` | Maintenance of this template repository; adapt them for a separately owned project |
 
-`repos/` holds the actual product Git checkout or checkouts. Git ignores their nested repository contents, while `.ignore` keeps them visible to compatible source-search tools. `docs/repoctl.json` starts with an empty repository list so the template repository itself is not mistaken for product code; `repo adopt` records real product checkouts.
+Replace the starter guidance with actual project information. Each document category has a short introduction; use the categories relevant to the project. Task documents are created for actual work and have no required body template.
 
-The documents under `docs/` separate current requirements and architecture from detailed specifications, adopted decisions, investigations, verification evidence, work records, reusable conclusions, and repeated procedures. Remove any category the project will not use; do not fill it with generic examples. `docs/tasks/` contains guidance rather than a fixed body template—repoctl creates each Task document when needed.
+Clone product repositories into separate Git checkouts within the workspace, usually `repos/main/` or `repos/<name>/`. Each keeps its own source, contribution instructions, checks, and delivery configuration. `docs/repoctl.json` starts with an empty repository list; register the product checkout when it exists.
 
-`CLAUDE.md` and `.cursor/rules/00-agent-os.mdc` are thin adapters to `AGENTS.md`; keep project policy in `AGENTS.md` instead of duplicating it per agent tool. `.github/`, `CONTRIBUTING.md`, and `LICENSE` also maintain this template repository; adapt or replace them when creating a separately owned project.
+## Use repoctl
 
-## Start a project
+Prepare the shared repoctl checkout according to its [README](https://github.com/humaningansalam/repoctl#run-from-git). Run it directly and select the workspace with `--workspace-root`.
 
-1. Replace the starter text in `README.md`, `AGENTS.md`, `docs/PRD.md`, `docs/REPOS.md`, and `docs/architecture/overview.md`.
-2. Clone or link the product repository under `repos/`, then register it with repoctl.
-3. Set `REPOCTL_HOME` when repoctl is not discoverable from an ancestor `repoctl/` or `git/repoctl/` checkout.
-4. Create a Task only when work needs a durable record or handoff.
+These examples run from the workspace root with repoctl in a sibling directory:
 
 ```sh
-./scripts/repoctl repo list --json
-./scripts/repoctl repo adopt repos/main --id main --json
-./scripts/repoctl task create "Describe the change" --start --json
+../repoctl/scripts/repoctl --workspace-root . repo list --json
+../repoctl/scripts/repoctl --workspace-root . repo adopt repos/main --id main --json
+../repoctl/scripts/repoctl --workspace-root . task create "Describe the change" --start --json
 ```
 
-The launcher resolves this workspace from its own location and invokes the separate repoctl checkout without embedding an absolute path. Existing product contribution instructions and CI remain authoritative for product work.
+For another directory layout, use the relative path to that same repoctl checkout. From a product subdirectory, return to the workspace root or select its owning workspace explicitly. For example, from `repos/main/` in the layout above:
+
+```sh
+../../../repoctl/scripts/repoctl --workspace-root ../.. task list --json
+```
+
+Run source searches and product checks against the selected product checkout. From the workspace root, `rg --files repos/main` lists that repository's source while respecting its ignore rules. From inside the product checkout, use its normal search, build, and test commands.
 
 ## Contribute
 

@@ -1,5 +1,5 @@
 # Repositories
 
-List each product Git checkout, its stable repoctl ID, purpose, and repository-local contribution entrypoint. A typical single-repository workspace uses `repos/main/`. If a checkout lives elsewhere, record its actual path instead of copying its source into this workspace.
+List each product Git checkout's workspace-relative path, stable repoctl ID, purpose, and contribution entrypoint. A typical single-repository workspace uses `repos/main/`; multiple repositories use distinct names under `repos/`.
 
-Register machine-readable repository identities with `./scripts/repoctl repo adopt`; this document remains the human map.
+Register the checkouts with `repo adopt` through the [shared repoctl checkout](../README.md#use-repoctl). Repoctl stores those identities in `docs/repoctl.json`; this document explains which repository to use for a piece of work.

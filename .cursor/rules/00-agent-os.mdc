@@ -1,8 +1,8 @@
 ---
-description: Route agent instructions to the shared project contract
+description: Read shared workspace and product instructions
 globs:
   - "**/*"
 alwaysApply: true
 ---
 
-Read root `AGENTS.md` first. If another instruction file conflicts with it, `AGENTS.md` wins.
+Read root `AGENTS.md` for workspace guidance. For work in a product checkout, follow its local contribution instructions.
