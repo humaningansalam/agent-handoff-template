@@ -1,0 +1,19 @@
+# Workspace documents
+
+This directory contains the project's control documents. Product code and repository-local documentation stay in the registered product checkout or checkouts.
+
+- `PRD.md` — product problem, intended outcome, scope, and acceptance criteria.
+- `REPOS.md` — human-readable repository map and contribution entrypoints.
+- `architecture/overview.md` — current component boundaries and important flows.
+- `specs/` — detailed current requirements and designs adopted by the PRD.
+- `adr/` — accepted architecture decisions and their consequences.
+- `research/` — investigations that are not current authority until adopted.
+- `evidence/` — durable verification evidence referenced by Tasks or specifications.
+- `BOARD.md` — optional links to active Tasks and deferred work.
+- `tasks/` — durable work records; each Task owns its status and Handoff.
+- `knowledge/` — independently authored reusable conclusions with sources.
+- `workflows/` — repeated, risky, or order-sensitive procedures.
+- `archive/` — historical material that is no longer current authority.
+- `repoctl.json` — workspace settings read by repoctl.
+
+Keep only the categories the project actually uses. The starter README in each folder defines its boundary; replace it with project-specific material rather than generic examples.
