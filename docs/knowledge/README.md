@@ -1,6 +1,6 @@
 # Knowledge
 
-Keep a conclusion future work can use, with the file or evidence that supports it. During a Task, write the conclusion and evidence under the `## Knowledge` heading. For work in a product checkout, pass its `--repo-id` when creating the Task. After `task finish`, repoctl reads that section from the completed Task and can return it on a related `task resume`. The Task file is its source.
+Finish a Task with the outcome you verified and the path that supports it. `task finish <ID> --summary "..."` makes that outcome searchable from the Task itself. You can also write the outcome in `## Result` or `## 결과` before finishing. Record settled decisions under `## Decisions` or `## 결정` as work progresses. `task create --start`, `task start` and `task resume` return earlier decisions and results with their source paths. Pass `--repo-id` when creating a Task for a particular product.
 
 From the workspace root, use the shared 2.x checkout to find earlier decisions or save one made outside a Task. This example assumes the product repository is registered as `main`.
 
@@ -18,4 +18,4 @@ To track changes to a separate source file, set `claim` to the verified conclusi
 "$repoctl" --workspace-root . knowledge add --repo-id main --claim "$claim" --source "$evidence"
 ```
 
-Use `--workspace` for a decision about the workspace itself. `--applies-to` names a product-relative file. `--replaces` identifies a corrected record. If a cited file changes, check the conclusion against it. A standalone Markdown note in this folder can be read directly. Use `knowledge add --claim-file PATH` to make its conclusion searchable.
+Use `--workspace` for a decision about the workspace itself. `--applies-to` names a product-relative file. `--replaces` identifies a corrected record. If a cited file changes, check the conclusion against it. For work without a Task, save the decision and its supporting path in a Markdown file directly under `docs/knowledge/`. Repoctl finds the note on the next query or Task start. A note applies to the workspace by default. Give it a `repo_id` in its YAML frontmatter to scope it to a product.

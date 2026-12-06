@@ -1,4 +1,3 @@
 /.repoctl-state/
-/docs/tasks/.repoctl-state/
 /repos/*
 !/repos/README.md
