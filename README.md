@@ -21,9 +21,9 @@ Each product checkout keeps its own contribution instructions, build, and tests.
 
 ## Use repoctl
 
-The optional [repoctl](https://github.com/humaningansalam/repoctl) CLI lists Tasks, reads their Handoffs, and updates their status. The commands below use a shared **repoctl 2.0.12 or newer** checkout. Completed Task outcomes and decisions are available to later sessions when starting or resuming a Task.
+[repoctl 2.1](https://github.com/humaningansalam/repoctl) updates the Handoff in place. On resume it shows relevant completed Tasks and active Knowledge.
 
-The examples use a prepared repoctl checkout at `../repoctl` next to the workspace. From the workspace root, install its locked dependencies with uv and check the version. Repoctl uses Python 3.11 or newer. Use your checkout's actual path if its directory differs.
+The commands below use a shared checkout at `../repoctl` and Python 3.11 or newer. From the workspace root, install its locked dependencies with uv and check the version. Use your checkout's actual path if its directory differs.
 
 ```sh
 (cd ../repoctl && uv sync --locked --no-dev)

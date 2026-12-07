@@ -1,6 +1,6 @@
 # Knowledge
 
-Finish a Task with the outcome you verified and the path that supports it. `task finish <ID> --summary "..."` makes that outcome searchable from the Task itself. You can also write the outcome in `## Result` or `## 결과` before finishing. Record settled decisions under `## Decisions` or `## 결정` as work progresses. `task create --start`, `task start` and `task resume` return earlier decisions and results with their source paths. Pass `--repo-id` when creating a Task for a particular product.
+Keep reusable conclusions and their supporting paths in an authored Knowledge note. During a Task, put a conclusion you intend to share under `## Knowledge`. Finish or resume identifies that section. Publish it with `knowledge add --from-task <ID>`, or select an authored section explicitly with `--section Decisions` or `--section Result`. The record retains its Task source and product scope. On resume, `knowledge` contains active notes and `related_tasks` contains scoped work history.
 
 From the workspace root, use the shared 2.x checkout to find earlier decisions or save one made outside a Task. This example assumes the product repository is registered as `main`.
 

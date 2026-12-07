@@ -22,9 +22,10 @@ Use `todo`, `doing`, `blocked`, `done`, or `canceled` for status. While blocked,
 
 ## Using the CLI
 
-[repoctl 2.x](../../README.md#use-repoctl) reads the files on each invocation. Saving a Task makes it discoverable. Saving its Handoff makes the new text available to the next session. Run this command from the workspace root to resume the example Task.
+[repoctl 2.1](../../README.md#use-repoctl) reads the saved Task. From the workspace root, update its Handoff and resume it:
 
 ```sh
+../repoctl/scripts/repoctl --workspace-root . task handoff T-repo-map --body "Check the product contribution guide in repos/main/."
 ../repoctl/scripts/repoctl --workspace-root . task resume T-repo-map
 ```
 
@@ -37,4 +38,4 @@ After verifying the work, close it and find the completed record.
 
 `task block <ID> --reason "What is needed"` records a blocker. `task create "Title" --body-file <PATH>` uses an existing body to create a new file with a new ID. Add missing metadata to an already linked Task in place.
 
-A finish summary or an authored result becomes searchable [Knowledge](../knowledge/README.md). Starting or resuming a later Task returns related decisions and results.
+The summary stays in this Task's `## Result`. Resume returns matching completed work under `related_tasks`. To publish a reusable conclusion from this Task, see [Knowledge](../knowledge/README.md).
