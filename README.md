@@ -1,49 +1,46 @@
 # Agent Handoff Template
 
-A workspace starter for product requirements, repository locations, and work that continues across sessions or agents. The separate [repoctl](https://github.com/humaningansalam/repoctl) Git checkout provides Task operations and source navigation.
+Keep work that changes hands in a Markdown file. From a fresh copy of this workspace, write a [Task](docs/tasks/README.md) under `docs/tasks/`, put the next action under `## Handoff`, and give the next person its path. When the work is complete, record the result and set `status: done` in that same file. An editor is enough for this workflow.
+
+## Start a workspace
+
+For a new workspace, copy this starter and edit `docs/PRD.md`. In an existing project, copy the Task example and any workspace documents you need. Merge guidance into existing agent instructions and keep the project's own CI, issue forms, and contribution guide. Record the product checkout's path in `docs/REPOS.md`. The `repos/` layout below suits a workspace that hosts separate checkouts.
 
 ## Workspace structure
 
 | Location | Purpose |
 | --- | --- |
 | `AGENTS.md` | Shared project instructions |
-| `CLAUDE.md`, `.cursor/rules/00-agent-os.mdc` | Agent tool entrypoints to the project instructions |
-| `repos/README.md` | Product checkout guidance |
-| `docs/README.md` | Workspace document map |
-| `docs/PRD.md` | Product problem, outcome, and acceptance criteria |
-| `docs/REPOS.md`, `docs/repoctl.json` | Repository map and registered repository identities |
-| `docs/BOARD.md` | Optional overview of work |
-| `docs/architecture/overview.md` | Current components, responsibilities, and flows |
-| `docs/specs/`, `docs/adr/`, `docs/research/` | Detailed specifications, adopted decisions, and investigations |
-| `docs/evidence/`, `docs/archive/` | Durable verification artifacts and historical material |
-| `docs/tasks/`, `docs/knowledge/`, `docs/workflows/` | Work records, reusable conclusions, and repeated procedures |
-| `.gitignore` | Runtime state and separate product checkouts excluded from workspace Git tracking |
-| `.github/`, `CONTRIBUTING.md`, `LICENSE` | Maintenance of this template repository; adapt them for a separately owned project |
+| `CLAUDE.md`, `.cursor/rules/00-agent-os.mdc` | Agent entrypoints to those instructions |
+| `docs/PRD.md`, `docs/REPOS.md` | Product requirements and a map of product checkouts |
+| `repos/` | Separate product Git checkouts, usually `repos/main/` or `repos/<name>/` |
+| `docs/tasks/`, `docs/BOARD.md` | Task records and an optional Board of links |
+| `docs/README.md` | Map of the other document folders |
 
-Replace the starter guidance with actual project information. Each document category has a short introduction; use the categories relevant to the project. Task documents are created for actual work and have no required body template.
-
-Clone product repositories into separate Git checkouts within the workspace, usually `repos/main/` or `repos/<name>/`. Each keeps its own source, contribution instructions, checks, and delivery configuration. `docs/repoctl.json` starts with an empty repository list; register the product checkout when it exists.
+Each product checkout keeps its own contribution instructions, build, and tests. Start with the documents your project uses.
 
 ## Use repoctl
 
-Prepare the shared repoctl checkout according to its [README](https://github.com/humaningansalam/repoctl#run-from-git). Run it directly and select the workspace with `--workspace-root`.
+[repoctl 2.1](https://github.com/humaningansalam/repoctl) updates the Handoff in place. On resume it shows relevant completed Tasks and active Knowledge.
 
-These examples run from the workspace root with repoctl in a sibling directory:
-
-```sh
-../repoctl/scripts/repoctl --workspace-root . repo list --json
-../repoctl/scripts/repoctl --workspace-root . repo adopt repos/main --id main --json
-../repoctl/scripts/repoctl --workspace-root . task create "Describe the change" --start --json
-```
-
-For another directory layout, use the relative path to that same repoctl checkout. From a product subdirectory, return to the workspace root or select its owning workspace explicitly. For example, from `repos/main/` in the layout above:
+The commands below use a shared checkout at `../repoctl` and Python 3.11 or newer. From the workspace root, install its locked dependencies with uv and check the version. Use your checkout's actual path if its directory differs.
 
 ```sh
-../../../repoctl/scripts/repoctl --workspace-root ../.. task list --json
+(cd ../repoctl && uv sync --locked --no-dev)
+../repoctl/scripts/repoctl --version
 ```
 
-Run source searches and product checks against the selected product checkout. From the workspace root, `rg --files repos/main` lists that repository's source while respecting its ignore rules. From inside the product checkout, use its normal search, build, and test commands.
+List the Tasks you have already written. To start new work from the CLI, use `task create` and keep the ID and path it prints.
 
-## Contribute
+```sh
+../repoctl/scripts/repoctl --workspace-root . task list
+../repoctl/scripts/repoctl --workspace-root . task create "Describe the change" --start
+```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+For CLI operations on a product checkout, register it once with `../repoctl/scripts/repoctl --workspace-root . repo adopt repos/main --id main`. To use the CLI from another directory, point it at the same executable and workspace. From `repos/main/` in this layout, list Tasks with the following command.
+
+```sh
+../../../repoctl/scripts/repoctl --workspace-root ../.. task list
+```
+
+See the [Task examples](docs/tasks/README.md), [Knowledge guide](docs/knowledge/README.md), and [contribution instructions](CONTRIBUTING.md).
