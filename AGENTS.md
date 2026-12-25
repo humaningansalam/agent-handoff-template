@@ -55,3 +55,4 @@ Do not write secrets, credentials, or machine-specific paths into workspace docu
 - Keep Handoff concise with `###` subheadings; update it with `repoctl task handoff <ID> --body "..."`.
 - Finish with `repoctl task finish <ID> --summary "..."`, then run `repoctl check --json` and `git diff --check`.
 - Link active Tasks from `docs/BOARD.md`, not from the PRD, specifications, architecture, or ADRs.
+- Update template-owned docs with `../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --dry-run`; review before `--apply`.

@@ -23,6 +23,8 @@ Review changed guidance as a project author would: confirm the intended use is c
 
 Update `docs/template-contract.json` with the template version and compatible repoctl range when either changes. CI must be green on the reviewed commit before release.
 
+`docs/template-contract.json` lists the template-owned `owned_paths`. `repoctl template sync --from <template> --dry-run` previews the forced update for an existing workspace; `--apply` writes it. Task files, Knowledge records, and PRD body content stay in place, while authority Task links move to the Board or `## Provenance`.
+
 For a public release of this starter, choose a new tag on the reviewed commit. GitHub provides source ZIP and tar archives for that tag. Extract the release archive and run the same verification commands against the supported repoctl version. Describe the document format, template version, and compatible runtime in the release notes.
 
 Explain the problem, resulting guidance, and verification actually performed in the pull request. Squash-merge the reviewed change with a descriptive title, then delete its branch.

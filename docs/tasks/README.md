@@ -22,7 +22,7 @@ Use `todo`, `doing`, `blocked`, `done`, or `canceled` for status. While blocked,
 
 ## Using the CLI
 
-[repoctl 2.1](../../README.md#use-repoctl) reads the saved Task. From the workspace root, update its Handoff and resume it:
+[repoctl 2.2](../../README.md#use-repoctl) reads the saved Task. From the workspace root, update its Handoff and resume it:
 
 ```sh
 ../repoctl/scripts/repoctl --workspace-root . task handoff T-repo-map --body "Check the product contribution guide in repos/main/."

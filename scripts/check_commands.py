@@ -69,6 +69,7 @@ def main() -> int:
             workspace = base / "workspace"
             copy_template(workspace)
             link_repoctl(base, repoctl)
+            (base / "agent-handoff-template").symlink_to(ROOT, target_is_directory=True)
             create_product_repo(workspace)
             run_repoctl_json(workspace, repoctl, "repo", "adopt", "repos/main", "--id", "main")
             if relative == "AGENTS.md":

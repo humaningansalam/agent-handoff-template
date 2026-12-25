@@ -21,7 +21,7 @@ Each product checkout keeps its own contribution instructions, build, and tests.
 
 ## Use repoctl
 
-[repoctl 2.1](https://github.com/humaningansalam/repoctl) updates the Handoff in place. On resume it shows relevant completed Tasks and active Knowledge.
+[repoctl 2.2](https://github.com/humaningansalam/repoctl) updates the Handoff in place. On resume it shows relevant completed Tasks and active Knowledge.
 
 The commands below use a shared checkout at `../repoctl` and Python 3.11 or newer. From the workspace root, install its locked dependencies with uv and check the version. Use your checkout's actual path if its directory differs.
 
@@ -59,5 +59,16 @@ Use the Graph for cross-file dependencies, callers, impact, routes, and tests; u
 Graph results report freshness, completeness, coverage, and provider diagnostics. Run the returned refresh command when the snapshot is stale; confirm with `rg` and source reads when coverage is partial or degraded. See [Code navigation](docs/workflows/code-navigation.md) for the decision guide.
 
 Use `repoctl knowledge stale` and `repoctl knowledge verify`/`replace`/`deprecate` to maintain citations; see [Knowledge](docs/knowledge/README.md).
+
+## Update an existing workspace
+
+Template-owned guidance (`AGENTS.md`, agent entrypoints, `docs/*/README.md`, `docs/workflows/`, and the Board format) can be force-updated from a template checkout. Task files, Knowledge records, and PRD body content are preserved. Task links in the PRD, specifications, architecture, and ADRs move to `docs/BOARD.md` or `## Provenance`.
+
+```sh
+../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --dry-run
+../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --apply
+```
+
+`template sync` previews by default and is idempotent; `--apply` writes the reviewed changes.
 
 See the [Task guide](docs/tasks/README.md), [Knowledge guide](docs/knowledge/README.md), and [contribution instructions](CONTRIBUTING.md).
