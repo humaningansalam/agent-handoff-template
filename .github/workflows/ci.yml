@@ -1,0 +1,46 @@
+name: Template CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  REPOCTL: ${{ github.workspace }}/.ci/repoctl/scripts/repoctl
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: humaningansalam/repoctl
+          ref: main
+          path: .ci/repoctl
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Prepare repoctl runtime
+        working-directory: .ci/repoctl
+        run: uv sync --locked --no-dev --extra structural
+      - name: Check relative links
+        run: python3 scripts/check_links.py
+      - name: Check document authority
+        run: python3 scripts/check_authority.py
+      - name: Smoke test template workflow
+        run: python3 scripts/smoke_test.py
+      - name: Execute documented commands
+        run: python3 scripts/check_commands.py
+      - name: Check workspace
+        run: |
+          "$REPOCTL" --workspace-root . check --json | tee /tmp/repoctl-check.json
+          python3 - <<'PY'
+          import json
+          payload = json.load(open("/tmp/repoctl-check.json"))
+          assert payload["ok"] is True, payload
+          assert payload["data"]["task_count"] == 0, payload
+          assert not payload["problems"] and not payload["warnings"], payload
+          PY
+      - run: git diff --check

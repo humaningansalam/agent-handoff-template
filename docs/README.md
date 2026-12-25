@@ -15,5 +15,8 @@ This directory contains the project's control documents. Product code and reposi
 - `workflows/` — repeated, risky, or order-sensitive procedures.
 - `archive/` — historical material that is no longer current authority.
 - `repoctl.json` — workspace settings read by repoctl.
+- `template-contract.json` — template version and compatible repoctl range.
 
 Keep only the categories the project actually uses. The starter README in each folder defines its boundary; replace it with project-specific material rather than generic examples.
+
+Durable authority documents (`PRD.md`, `specs/`, `architecture/`, `adr/`) do not link active Tasks; Tasks reference their requirement IDs or sections. Link active Tasks from `BOARD.md` and durable verification from `evidence/`.

@@ -1,6 +1,6 @@
 # Tasks
 
-Save one Markdown file directly under `docs/tasks/` for each piece of work that needs to be resumed. Give it a unique, stable `id`, a `title`, and a `status` at the top of the file. The following example belongs in `docs/tasks/repo-map.md`.
+Save one Markdown file directly under `docs/tasks/` for each piece of work that needs to be resumed. Give it a unique, stable `id`, a `title`, and a `status` at the top of the file. For example, `docs/tasks/repo-map.md` might contain:
 
 ```markdown
 ---
@@ -16,13 +16,13 @@ Record where a new contributor should start.
 Open `docs/REPOS.md` and add the path to the product's contribution guide.
 ```
 
-For an existing file, keep its path, body, and any ID it already has. Add missing metadata to its opening `---` block. If it has none, prepend a block with this Task's own ID, title, and status. Keep the current result and next action in one `## Handoff` section. You can link the file from the [Board](../BOARD.md).
+For an existing file, keep its path, body, and any ID it already has. Add missing metadata to its opening `---` block. If it has none, prepend a block with this Task's own ID, title, and status. Keep the current result and next action in one `## Handoff` section. Within `## Handoff`, use `###` subheadings for structured state, such as `### Now`, `### Next`, `### Done when`, and `### Evidence`; `##` headings are reserved for Task sections. Keep the Handoff concise and link large evidence instead of pasting it. You can link the file from the [Board](../BOARD.md). Reference PRD, specification, or ADR requirement IDs or sections from the Task; do not add Task links to the PRD, specifications, or ADRs.
 
 Use `todo`, `doing`, `blocked`, `done`, or `canceled` for status. While blocked, include a `blocked_reason` field and remove it when work resumes. When the goal is met, record what was verified and set `status: done` in place.
 
 ## Using the CLI
 
-[repoctl 2.1](../../README.md#use-repoctl) reads the saved Task. From the workspace root, update its Handoff and resume it:
+[repoctl 2.2](../../README.md#use-repoctl) reads the saved Task. From the workspace root, update its Handoff and resume it:
 
 ```sh
 ../repoctl/scripts/repoctl --workspace-root . task handoff T-repo-map --body "Check the product contribution guide in repos/main/."
@@ -36,6 +36,6 @@ After verifying the work, close it and find the completed record.
 ../repoctl/scripts/repoctl --workspace-root . task list --status done
 ```
 
-`task block <ID> --reason "What is needed"` records a blocker. `task create "Title" --body-file <PATH>` uses an existing body to create a new file with a new ID. Add missing metadata to an already linked Task in place.
+`repoctl task block <ID> --reason "What is needed"` records a blocker. `repoctl task create "Title" --body-file <PATH>` uses an existing body to create a new file with a new ID. Add missing metadata to an already linked Task in place.
 
-The summary stays in this Task's `## Result`. Resume returns matching completed work under `related_tasks`. To publish a reusable conclusion from this Task, see [Knowledge](../knowledge/README.md).
+The summary stays in this Task's `## Result`. `repoctl task resume --json` returns matching completed work under `related_tasks`. Reopen a closed Task with `repoctl task reopen <ID> --reason "..."`; repeating `start` while doing or the same `finish` summary is a no-op. To publish a reusable conclusion from this Task, see [Knowledge](../knowledge/README.md).

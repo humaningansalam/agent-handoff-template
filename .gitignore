@@ -1,3 +1,5 @@
 /.repoctl-state/
 /repos/*
 !/repos/README.md
+__pycache__/
+*.pyc

@@ -4,7 +4,7 @@ Keep work that changes hands in a Markdown file. From a fresh copy of this works
 
 ## Start a workspace
 
-For a new workspace, copy this starter and edit `docs/PRD.md`. In an existing project, copy the Task example and any workspace documents you need. Merge guidance into existing agent instructions and keep the project's own CI, issue forms, and contribution guide. Record the product checkout's path in `docs/REPOS.md`. The `repos/` layout below suits a workspace that hosts separate checkouts.
+For a new workspace, copy this starter and edit `docs/PRD.md`. In an existing project, copy the Task example from `docs/tasks/README.md` and any workspace documents you need. Merge guidance into existing agent instructions and keep the project's own CI, issue forms, and contribution guide. Record the product checkout's path in `docs/REPOS.md`. The `repos/` layout below suits a workspace that hosts separate checkouts.
 
 ## Workspace structure
 
@@ -21,7 +21,7 @@ Each product checkout keeps its own contribution instructions, build, and tests.
 
 ## Use repoctl
 
-[repoctl 2.1](https://github.com/humaningansalam/repoctl) updates the Handoff in place. On resume it shows relevant completed Tasks and active Knowledge.
+[repoctl 2.2](https://github.com/humaningansalam/repoctl) updates the Handoff in place. On resume it shows relevant completed Tasks and active Knowledge.
 
 The commands below use a shared checkout at `../repoctl` and Python 3.11 or newer. From the workspace root, install its locked dependencies with uv and check the version. Use your checkout's actual path if its directory differs.
 
@@ -30,11 +30,12 @@ The commands below use a shared checkout at `../repoctl` and Python 3.11 or newe
 ../repoctl/scripts/repoctl --version
 ```
 
-List the Tasks you have already written. To start new work from the CLI, use `task create` and keep the ID and path it prints.
+List the Tasks you have already written. To start new work from the CLI, use `repoctl task create` and keep the ID and path it prints.
 
 ```sh
 ../repoctl/scripts/repoctl --workspace-root . task list
 ../repoctl/scripts/repoctl --workspace-root . task create "Describe the change" --start
+../repoctl/scripts/repoctl --workspace-root . context --json
 ```
 
 For CLI operations on a product checkout, register it once with `../repoctl/scripts/repoctl --workspace-root . repo adopt repos/main --id main`. To use the CLI from another directory, point it at the same executable and workspace. From `repos/main/` in this layout, list Tasks with the following command.
@@ -43,4 +44,31 @@ For CLI operations on a product checkout, register it once with `../repoctl/scri
 ../../../repoctl/scripts/repoctl --workspace-root ../.. task list
 ```
 
-See the [Task examples](docs/tasks/README.md), [Knowledge guide](docs/knowledge/README.md), and [contribution instructions](CONTRIBUTING.md).
+### Navigate product source
+
+Use the Graph for cross-file dependencies, callers, impact, routes, and tests; use `rg` or direct reading for literal text search when the file is known.
+
+```sh
+../repoctl/scripts/repoctl --workspace-root . graph build --repo-id main
+../repoctl/scripts/repoctl --workspace-root . graph search "retry"
+../repoctl/scripts/repoctl --workspace-root . graph context "retry" --budget 800
+../repoctl/scripts/repoctl --workspace-root . graph query --impact-file src/main.py --depth 2 --repo-id main
+../repoctl/scripts/repoctl --workspace-root . graph workflow --symbol main --repo-id main
+```
+
+Graph results report freshness, completeness, coverage, and provider diagnostics. Run the returned refresh command when the snapshot is stale; confirm with `rg` and source reads when coverage is partial or degraded. See [Code navigation](docs/workflows/code-navigation.md) for the decision guide.
+
+Use `repoctl knowledge stale` and `repoctl knowledge verify`/`replace`/`deprecate` to maintain citations; see [Knowledge](docs/knowledge/README.md).
+
+## Update an existing workspace
+
+Template-owned guidance (`AGENTS.md`, agent entrypoints, `docs/*/README.md`, `docs/workflows/`, and the Board format) can be force-updated from a template checkout. Task files, Knowledge records, and PRD body content are preserved. Task links in the PRD, specifications, architecture, and ADRs move to `docs/BOARD.md` or `## Provenance`.
+
+```sh
+../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --dry-run
+../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --apply
+```
+
+`template sync` previews by default and is idempotent; `--apply` writes the reviewed changes.
+
+See the [Task guide](docs/tasks/README.md), [Knowledge guide](docs/knowledge/README.md), and [contribution instructions](CONTRIBUTING.md).
