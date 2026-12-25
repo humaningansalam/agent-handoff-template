@@ -1,7 +1,7 @@
 {
   "schema": "agent-handoff-template.contract",
-  "version": "2.2.0",
-  "repoctl": ">=2.2.0,<3.0.0",
+  "version": "2.3.0",
+  "repoctl": ">=2.3.0,<3.0.0",
   "owned_paths": [
     "AGENTS.md",
     "CLAUDE.md",

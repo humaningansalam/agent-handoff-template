@@ -9,13 +9,14 @@ Run the same checks as [.github/workflows/ci.yml](.github/workflows/ci.yml) from
 ```sh
 python3 scripts/check_links.py
 python3 scripts/check_authority.py
+python3 scripts/test_authority.py
 python3 scripts/smoke_test.py
 python3 scripts/check_commands.py
 ../repoctl/scripts/repoctl --workspace-root . check --json
 git diff --check
 ```
 
-`check_links.py` validates relative Markdown links. `check_authority.py` rejects Task links and Task IDs in the normative text of `docs/PRD.md`, `docs/specs/`, `docs/architecture/`, and `docs/adr/`, while allowing a non-normative `## Provenance` section. `smoke_test.py` copies the template to a temporary workspace and runs the Task, Knowledge, and Graph scenarios. `check_commands.py` executes the shell examples in the workspace documents against a temporary workspace.
+`check_links.py` validates relative Markdown links. `check_authority.py` reads `authority_paths` from `docs/repoctl.json` (falling back to `docs/PRD.md`, `docs/specs`, `docs/architecture`, and `docs/adr` when the key is absent) and rejects Task links and Task IDs in the normative text of those documents, while allowing fenced code and a non-normative `## Provenance` section; invalid path entries are reported as violations. `test_authority.py` covers custom categories, fallback, invalid paths, and deduplication. `smoke_test.py` copies the template to a temporary workspace and runs the Task, Knowledge, and Graph scenarios. `check_commands.py` executes the shell examples in the workspace documents against a temporary workspace.
 
 Review changed guidance as a project author would: confirm the intended use is clear and relative links resolve. Try command examples affected by the change with the shared repoctl checkout; use a temporary workspace for examples that create or edit records. Check the resulting behavior and `git diff --check`.
 

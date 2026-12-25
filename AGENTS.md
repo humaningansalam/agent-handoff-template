@@ -41,7 +41,7 @@ When work continues across sessions or changes hands, create or update one Markd
 
 On `repoctl context --json` or `repoctl task resume --json`, read `handoff`, `next_action`, `related_tasks`, `knowledge`, and `graph`. Before a design decision, search reusable conclusions with `repoctl knowledge query "<terms>" --repo-id <ID> --json`. Put a reusable conclusion under `## Knowledge` and publish it with `repoctl knowledge add --from-task <ID>`; use `knowledge stale` and `verify`/`replace`/`deprecate` to keep it current. See [Knowledge](docs/knowledge/README.md). A standalone decision can also live under `docs/knowledge/`.
 
-Keep document authority one-way: Tasks reference PRD, specification, or ADR requirement IDs or sections; the PRD, specifications, architecture, and ADRs do not link active Tasks. Link active Tasks from `docs/BOARD.md`; put durable verification in `docs/evidence/`.
+Keep document authority one-way: Tasks reference PRD, specification, or ADR requirement IDs or sections; documents listed in `docs/repoctl.json` `authority_paths` do not link active Tasks. Link active Tasks from `docs/BOARD.md`; put durable verification in `docs/evidence/`. Add a new authority category by creating its folder, adding the path to `authority_paths`, and adding one index line in `docs/README.md`.
 
 ## Boundaries
 
@@ -54,5 +54,5 @@ Do not write secrets, credentials, or machine-specific paths into workspace docu
 - Before choosing a design, run `knowledge query`; refresh stale notes with `knowledge stale` and `verify`/`replace`/`deprecate`.
 - Keep Handoff concise with `###` subheadings; update it with `repoctl task handoff <ID> --body "..."`.
 - Finish with `repoctl task finish <ID> --summary "..."`, then run `repoctl check --json` and `git diff --check`.
-- Link active Tasks from `docs/BOARD.md`, not from the PRD, specifications, architecture, or ADRs.
+- Link active Tasks from `docs/BOARD.md`, not from documents listed in `docs/repoctl.json` `authority_paths`.
 - Update template-owned docs with `../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --dry-run`; review before `--apply`.
