@@ -11,8 +11,9 @@ Use the Graph for cross-file dependencies, callers, impact, routes, and tests. U
 ```sh
 ../repoctl/scripts/repoctl --workspace-root . graph build --repo-id <ID>
 ../repoctl/scripts/repoctl --workspace-root . graph search "<text>" --repo-id <ID>
+../repoctl/scripts/repoctl --workspace-root . graph context "retry" --budget 800
 ../repoctl/scripts/repoctl --workspace-root . graph query --impact-file <PATH> --depth 2 --repo-id <ID>
 ../repoctl/scripts/repoctl --workspace-root . graph workflow --symbol <NAME> --repo-id <ID>
 ```
 
-Read freshness, completeness, coverage, and provider diagnostics in the result. Refresh a stale snapshot with the returned command. If coverage is partial or degraded, confirm with `rg` and source reads. Graph state under `.repoctl-state/` is derived; do not edit it by hand. See [Code navigation](workflows/code-navigation.md) for when to use Graph and how to read its results.
+Read freshness, completeness, coverage, and provider diagnostics in the result. Refresh a stale snapshot with the returned command. If coverage is partial or degraded, confirm with `rg` and source reads. Graph state under `.repoctl-state/` is derived; do not edit it by hand. `repoctl context --json` combines this graph summary with the active Task, relevant Knowledge and Backlog. See [Code navigation](workflows/code-navigation.md) for when to use Graph and how to read its results.

@@ -40,10 +40,10 @@ def task_fixture(workspace: Path, task_id: str) -> None:
 
 
 def substitute(line: str, *, source: str, task_id: str, knowledge_id: str) -> str:
-    if "--repo-id" in line or "--repo-id=" in line:
-        line = line.replace("<ID>", "main")
-    elif "knowledge show" in line:
+    if "knowledge " in line and "<ID>" in line:
         line = line.replace("<ID>", knowledge_id)
+    elif "--repo-id" in line or "--repo-id=" in line:
+        line = line.replace("<ID>", "main")
     else:
         line = line.replace("<ID>", task_id)
     line = line.replace("<PATH>", "src/main.py")
@@ -73,7 +73,7 @@ def main() -> int:
             run_repoctl_json(workspace, repoctl, "repo", "adopt", "repos/main", "--id", "main")
             if relative == "AGENTS.md":
                 task_fixture(workspace, "T-agent-demo")
-            elif relative == "docs/tasks/README.md":
+            else:
                 task_fixture(workspace, "T-repo-map")
             saved = run_repoctl_json(
                 workspace, repoctl, "knowledge", "add",

@@ -19,7 +19,9 @@ Use `rg` or direct reading when the question is literal text, a known file, a re
 Run from the workspace root with the shared repoctl checkout:
 
 ```sh
+../repoctl/scripts/repoctl --workspace-root . context --json
 ../repoctl/scripts/repoctl --workspace-root . graph build --repo-id <ID>
+../repoctl/scripts/repoctl --workspace-root . graph context "<ID>" --budget 800
 ../repoctl/scripts/repoctl --workspace-root . graph search "<text>" --repo-id <ID>
 ../repoctl/scripts/repoctl --workspace-root . graph query --file <PATH> --repo-id <ID>
 ../repoctl/scripts/repoctl --workspace-root . graph query --symbol <NAME> --repo-id <ID>
@@ -27,7 +29,7 @@ Run from the workspace root with the shared repoctl checkout:
 ../repoctl/scripts/repoctl --workspace-root . graph workflow --symbol <NAME> --repo-id <ID>
 ```
 
-Use `--json` for structured results. `graph build` refreshes the derived source index and available relationships. `graph query` and `graph workflow` read the saved snapshot.
+Use `--json` for structured results. `repoctl context` combines the active Task, next action, relevant Knowledge, graph freshness, file pointers and Backlog. `graph context` returns compact component and file:line pointers for a Task or query without source dumps. `graph build` refreshes the derived source index and available relationships. `graph query` and `graph workflow` read the saved snapshot.
 
 ## Reading results
 

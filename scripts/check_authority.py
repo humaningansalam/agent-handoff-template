@@ -7,7 +7,7 @@ from pathlib import Path
 from template_support import ROOT
 
 TASK_ID = re.compile(r"\bT-[A-Za-z0-9][A-Za-z0-9-]*\b")
-TASK_LINK = re.compile(r"\]\([^)]*(?:^|/|\.\./)(?:archive/)?tasks/[^)]*\)")
+TASK_LINK = re.compile(r"\]\([^)]*tasks/[^)]*\)")
 H2 = re.compile(r"^##\s+(.+?)\s*$")
 
 

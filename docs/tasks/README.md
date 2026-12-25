@@ -38,4 +38,4 @@ After verifying the work, close it and find the completed record.
 
 `repoctl task block <ID> --reason "What is needed"` records a blocker. `repoctl task create "Title" --body-file <PATH>` uses an existing body to create a new file with a new ID. Add missing metadata to an already linked Task in place.
 
-The summary stays in this Task's `## Result`. `repoctl task resume --json` returns matching completed work under `related_tasks`. To publish a reusable conclusion from this Task, see [Knowledge](../knowledge/README.md).
+The summary stays in this Task's `## Result`. `repoctl task resume --json` returns matching completed work under `related_tasks`. Reopen a closed Task with `repoctl task reopen <ID> --reason "..."`; repeating `start` while doing or the same `finish` summary is a no-op. To publish a reusable conclusion from this Task, see [Knowledge](../knowledge/README.md).

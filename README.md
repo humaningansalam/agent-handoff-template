@@ -35,6 +35,7 @@ List the Tasks you have already written. To start new work from the CLI, use `re
 ```sh
 ../repoctl/scripts/repoctl --workspace-root . task list
 ../repoctl/scripts/repoctl --workspace-root . task create "Describe the change" --start
+../repoctl/scripts/repoctl --workspace-root . context --json
 ```
 
 For CLI operations on a product checkout, register it once with `../repoctl/scripts/repoctl --workspace-root . repo adopt repos/main --id main`. To use the CLI from another directory, point it at the same executable and workspace. From `repos/main/` in this layout, list Tasks with the following command.
@@ -50,10 +51,13 @@ Use the Graph for cross-file dependencies, callers, impact, routes, and tests; u
 ```sh
 ../repoctl/scripts/repoctl --workspace-root . graph build --repo-id main
 ../repoctl/scripts/repoctl --workspace-root . graph search "retry"
+../repoctl/scripts/repoctl --workspace-root . graph context "retry" --budget 800
 ../repoctl/scripts/repoctl --workspace-root . graph query --impact-file src/main.py --depth 2 --repo-id main
 ../repoctl/scripts/repoctl --workspace-root . graph workflow --symbol main --repo-id main
 ```
 
 Graph results report freshness, completeness, coverage, and provider diagnostics. Run the returned refresh command when the snapshot is stale; confirm with `rg` and source reads when coverage is partial or degraded. See [Code navigation](docs/workflows/code-navigation.md) for the decision guide.
+
+Use `repoctl knowledge stale` and `repoctl knowledge verify`/`replace`/`deprecate` to maintain citations; see [Knowledge](docs/knowledge/README.md).
 
 See the [Task guide](docs/tasks/README.md), [Knowledge guide](docs/knowledge/README.md), and [contribution instructions](CONTRIBUTING.md).
