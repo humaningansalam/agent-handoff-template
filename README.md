@@ -4,7 +4,7 @@ Keep work that changes hands in a Markdown file. From a fresh copy of this works
 
 ## Start a workspace
 
-For a new workspace, copy this starter and edit `docs/PRD.md`. In an existing project, copy the Task example and any workspace documents you need. Merge guidance into existing agent instructions and keep the project's own CI, issue forms, and contribution guide. Record the product checkout's path in `docs/REPOS.md`. The `repos/` layout below suits a workspace that hosts separate checkouts.
+For a new workspace, copy this starter and edit `docs/PRD.md`. In an existing project, copy the Task example from `docs/tasks/README.md` and any workspace documents you need. Merge guidance into existing agent instructions and keep the project's own CI, issue forms, and contribution guide. Record the product checkout's path in `docs/REPOS.md`. The `repos/` layout below suits a workspace that hosts separate checkouts.
 
 ## Workspace structure
 
@@ -30,7 +30,7 @@ The commands below use a shared checkout at `../repoctl` and Python 3.11 or newe
 ../repoctl/scripts/repoctl --version
 ```
 
-List the Tasks you have already written. To start new work from the CLI, use `task create` and keep the ID and path it prints.
+List the Tasks you have already written. To start new work from the CLI, use `repoctl task create` and keep the ID and path it prints.
 
 ```sh
 ../repoctl/scripts/repoctl --workspace-root . task list
@@ -43,4 +43,17 @@ For CLI operations on a product checkout, register it once with `../repoctl/scri
 ../../../repoctl/scripts/repoctl --workspace-root ../.. task list
 ```
 
-See the [Task examples](docs/tasks/README.md), [Knowledge guide](docs/knowledge/README.md), and [contribution instructions](CONTRIBUTING.md).
+### Navigate product source
+
+Use the Graph for cross-file dependencies, callers, impact, routes, and tests; use `rg` or direct reading for literal text search when the file is known.
+
+```sh
+../repoctl/scripts/repoctl --workspace-root . graph build --repo-id main
+../repoctl/scripts/repoctl --workspace-root . graph search "retry"
+../repoctl/scripts/repoctl --workspace-root . graph query --impact-file src/main.py --depth 2 --repo-id main
+../repoctl/scripts/repoctl --workspace-root . graph workflow --symbol main --repo-id main
+```
+
+Graph results report freshness, completeness, coverage, and provider diagnostics. Run the returned refresh command when the snapshot is stale; confirm with `rg` and source reads when coverage is partial or degraded. See [Code navigation](docs/workflows/code-navigation.md) for the decision guide.
+
+See the [Task guide](docs/tasks/README.md), [Knowledge guide](docs/knowledge/README.md), and [contribution instructions](CONTRIBUTING.md).

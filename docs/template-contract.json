@@ -1,0 +1,5 @@
+{
+  "schema": "agent-handoff-template.contract",
+  "version": "2.2.0",
+  "repoctl": ">=2.2.0,<3.0.0"
+}
