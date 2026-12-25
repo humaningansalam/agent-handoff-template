@@ -29,6 +29,8 @@ jobs:
         run: python3 scripts/check_links.py
       - name: Check document authority
         run: python3 scripts/check_authority.py
+      - name: Test authority path settings
+        run: python3 scripts/test_authority.py
       - name: Smoke test template workflow
         run: python3 scripts/smoke_test.py
       - name: Execute documented commands

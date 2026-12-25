@@ -1,3 +1,9 @@
 {
-  "repositories": []
+  "repositories": [],
+  "authority_paths": [
+    "docs/PRD.md",
+    "docs/specs",
+    "docs/architecture",
+    "docs/adr"
+  ]
 }

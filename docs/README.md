@@ -14,9 +14,13 @@ This directory contains the project's control documents. Product code and reposi
 - `knowledge/` — independently authored reusable conclusions with sources.
 - `workflows/` — repeated, risky, or order-sensitive procedures.
 - `archive/` — historical material that is no longer current authority.
-- `repoctl.json` — workspace settings read by repoctl.
+- `repoctl.json` — workspace settings read by repoctl, including `authority_paths`.
 - `template-contract.json` — template version and compatible repoctl range.
 
 Keep only the categories the project actually uses. The starter README in each folder defines its boundary; replace it with project-specific material rather than generic examples.
 
-Durable authority documents (`PRD.md`, `specs/`, `architecture/`, `adr/`) do not link active Tasks; Tasks reference their requirement IDs or sections. Link active Tasks from `BOARD.md` and durable verification from `evidence/`.
+## Authority categories
+
+Durable authority documents listed in `docs/repoctl.json` `authority_paths` do not link active Tasks; Tasks reference their requirement IDs or sections. Link active Tasks from `BOARD.md` and durable verification from `evidence/`. `authority_paths` is an array of workspace-relative file or directory paths; directories are scanned recursively for `.md` files. The starter explicitly lists `docs/PRD.md`, `docs/specs`, `docs/architecture`, and `docs/adr`; when the key is absent, repoctl and the authority check fall back to those four paths.
+
+To add a new authority category: create the folder, add its path to `authority_paths` in `docs/repoctl.json`, and add one index line for it in this `docs/README.md`. Invalid `authority_paths` entries are reported as warnings/violations instead of being ignored.
