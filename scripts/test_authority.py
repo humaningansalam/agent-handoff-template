@@ -82,6 +82,12 @@ def main() -> int:
         assert code == 1 and "fences.md:3:" in output, output
         assert "fences.md:6:" not in output and "fences.md:11:" not in output, output
 
+        paths = base / "paths"
+        write_settings(paths, {"authority_paths": ["docs/security"]})
+        write(paths, "docs/security/policy.md", "# Security\n\n[Evidence](../repos/app/T-20261206120000Z-run/result.json)\n")
+        code, output = run(paths)
+        assert code == 0 and "0 Task reference(s)" in output, output
+
         (base / "broken").mkdir()
         write(base / "broken", "docs/repoctl.json", "{broken")
         code, output = run(base / "broken")

@@ -13,7 +13,7 @@ This directory contains the project's control documents. Product code and reposi
 - `tasks/` — durable work records; each Task owns its status and Handoff.
 - `knowledge/` — independently authored reusable conclusions with sources.
 - `workflows/` — repeated, risky, or order-sensitive procedures.
-- `archive/` — historical material that is no longer current authority.
+- `archive/` — `index.jsonl` lookup for archived Tasks; bodies live in root git history.
 - `repoctl.json` — workspace settings read by repoctl, including `authority_paths`.
 - `template-contract.json` — template version and compatible repoctl range.
 

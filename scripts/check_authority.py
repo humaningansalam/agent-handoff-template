@@ -9,7 +9,7 @@ from template_support import ROOT
 
 CONFIG_PATH = "docs/repoctl.json"
 DEFAULT_AUTHORITY_PATHS = ("docs/PRD.md", "docs/specs", "docs/architecture", "docs/adr")
-TASK_ID = re.compile(r"\bT-(?:\d{14}Z(?:-[A-Za-z0-9]+)?|[A-Za-z][A-Za-z0-9-]*)\b")
+TASK_ID = re.compile(r"(?<![\w/])T-(?:\d{14}Z(?:-[A-Za-z0-9]+)?|[A-Za-z][A-Za-z0-9-]*)\b")
 TASK_LINK = re.compile(r"\]\([^)]*tasks/[^)]*\)")
 H2 = re.compile(r"^##\s+(.+?)\s*$")
 

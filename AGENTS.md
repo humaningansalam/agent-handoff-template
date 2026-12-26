@@ -2,9 +2,11 @@
 
 ## Start here
 
-Use `docs/README.md` as the workspace map. For product work, read the current requirements in `docs/PRD.md`, locate the selected checkout through `docs/REPOS.md`, and follow that repository's README and contribution instructions. Read the architecture, specifications, decisions, research, evidence, or workflows relevant to the change.
+Use `docs/README.md` as the workspace map. Read the current requirements in `docs/PRD.md`, locate the selected checkout through `docs/REPOS.md`, and follow that repository's README and contribution instructions. Keep product-specific build and test rules in the product checkout.
 
-Keep each behavior with the code that owns it. Name functions for the operation they perform and variables for the data they hold. Share an implementation when callers need the same behavior. Use the project's existing formatter, build, test, and delivery commands.
+Read the relevant architecture, specifications, decisions, research, evidence, or workflows before changing behavior. Keep each behavior with the code that owns it: name functions for the operation they perform, name variables for the data they hold, and share an implementation when callers need the same behavior.
+
+Workspace documents live in the root local git repository. Keep changes there when work finishes.
 
 ## Commands and verification
 
@@ -33,26 +35,27 @@ Use Graph for cross-file dependencies, callers, impact, routes, and tests. Use `
 ../repoctl/scripts/repoctl --workspace-root . graph context "<ID>" --budget 800 --json
 ```
 
-Read freshness, completeness, coverage, and provider diagnostics in the result. Refresh a stale snapshot with the returned command. If coverage is partial or degraded, confirm with `rg` and source reads. Graph state under `.repoctl-state/` is derived; do not edit it by hand. See [Code navigation](docs/workflows/code-navigation.md).
+Read freshness, completeness, coverage, and provider diagnostics in the result. Refresh a stale snapshot with the returned command. If coverage is partial or degraded, confirm with `rg` and source reads. Graph state under `.repoctl-state/` is derived; rebuild it with repoctl. See [Code navigation](docs/workflows/code-navigation.md).
 
 ## Tasks and Knowledge
 
-When work continues across sessions or changes hands, create or update one Markdown file directly in `docs/tasks/`. Follow the [Task guide](docs/tasks/README.md) for ID, title, status, and Handoff. Keep an existing Task at its linked path. Put the resumable next action under `## Handoff`; use `###` subheadings such as `### Now`, `### Next`, `### Done when`, and `### Evidence`. Keep the Handoff concise and link large evidence instead of pasting logs.
+When work continues across sessions or changes hands, create or update one Markdown file directly in `docs/tasks/`. Follow the [Task guide](docs/tasks/README.md) for ID, title, status, and Handoff. Keep an existing Task at its linked path. Put the resumable next action under `## Handoff`; use `###` subheadings such as `### Now`, `### Next`, `### Done when`, and `### Evidence`. Keep the Handoff concise and link large evidence instead of pasting it.
 
 On `repoctl context --json` or `repoctl task resume --json`, read `handoff`, `next_action`, `related_tasks`, `knowledge`, and `graph`. Before a design decision, search reusable conclusions with `repoctl knowledge query "<terms>" --repo-id <ID> --json`. Put a reusable conclusion under `## Knowledge` and publish it with `repoctl knowledge add --from-task <ID>`; use `knowledge stale` and `verify`/`replace`/`deprecate` to keep it current. See [Knowledge](docs/knowledge/README.md). A standalone decision can also live under `docs/knowledge/`.
 
 Keep document authority one-way: Tasks reference PRD, specification, or ADR requirement IDs or sections; documents listed in `docs/repoctl.json` `authority_paths` do not link active Tasks. Link active Tasks from `docs/BOARD.md`; put durable verification in `docs/evidence/`. Add a new authority category by creating its folder, adding the path to `authority_paths`, and adding one index line in `docs/README.md`.
 
+Archive finished Tasks with `repoctl task archive <ID>` or migrate legacy archived bodies with `repoctl archive build --delete`. Archived Task bodies live in root git history; `docs/archive/index.jsonl` is the single lookup index and repoctl prints the `git show` restore command for an archived ID.
+
 ## Boundaries
 
-Do not write secrets, credentials, or machine-specific paths into workspace documents. Do not copy product-specific build rules into this workspace; keep them in the product checkout. Do not edit `.repoctl-state/`; rebuild derived indexes with repoctl. Keep archived Tasks as historical evidence, not current authority.
+- Write portable workspace-relative paths; keep secrets and credentials out of workspace documents.
+- Treat published git history as immutable; do not rewrite shared history.
 
 ## Checklist
 
-- Start or resume with `repoctl context --json` or `task resume --json`; read `handoff`, `next_action`, `related_tasks`, `knowledge`, and `graph`.
-- Before cross-file or architecture work, run `graph context "<task>" --budget 800` or `graph query --impact-file`; use `rg` when the snapshot is stale, partial, or degraded.
-- Before choosing a design, run `knowledge query`; refresh stale notes with `knowledge stale` and `verify`/`replace`/`deprecate`.
-- Keep Handoff concise with `###` subheadings; update it with `repoctl task handoff <ID> --body "..."`.
-- Finish with `repoctl task finish <ID> --summary "..."`, then run `repoctl check --json` and `git diff --check`.
-- Link active Tasks from `docs/BOARD.md`, not from documents listed in `docs/repoctl.json` `authority_paths`.
-- Update template-owned docs with `../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --dry-run`; review before `--apply`.
+- Affected checks or tests pass and observed results are recorded.
+- The Task Handoff names the next action and the Result records the outcome.
+- `repoctl check --json` reports no unresolved problems or relevant warnings.
+- Workspace document changes are committed from the root git repository.
+- Template-owned docs were previewed with `../repoctl/scripts/repoctl --workspace-root . template sync --from ../agent-handoff-template --dry-run` and applied after review.
