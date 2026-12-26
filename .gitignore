@@ -3,3 +3,10 @@
 !/repos/README.md
 __pycache__/
 *.pyc
+artifacts/
+releases/
+.venv/
+.uv-cache/
+node_modules/
+.env
+.env.*

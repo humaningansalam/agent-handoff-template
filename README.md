@@ -6,6 +6,18 @@ Keep work that changes hands in a Markdown file. From a fresh copy of this works
 
 For a new workspace, copy this starter and edit `docs/PRD.md`. In an existing project, copy the Task example from `docs/tasks/README.md` and any workspace documents you need. Merge guidance into existing agent instructions and keep the project's own CI, issue forms, and contribution guide. Record the product checkout's path in `docs/REPOS.md`. The `repos/` layout below suits a workspace that hosts separate checkouts.
 
+## Use workspace git
+
+The workspace root is a local git repository by default. A private remote is optional; local git is the default backup and you can add a private remote when you want one. Keep the root on `main` and commit the workspace documents there. Exclude runtime outputs such as `artifacts/`, `releases/`, `.env`, and large binaries in `.gitignore` before the first commit.
+
+```sh
+git init -b main
+git add .gitignore AGENTS.md CLAUDE.md .cursor docs repos/README.md
+git commit -m "Initialize workspace documents"
+```
+
+`repoctl check` warns when the root git is missing, workspace documents are uncommitted, the root is not on `main`, extra local branches exist, or `.repoctl-state/` is tracked. Repoctl never commits automatically.
+
 ## Workspace structure
 
 | Location | Purpose |
@@ -15,6 +27,7 @@ For a new workspace, copy this starter and edit `docs/PRD.md`. In an existing pr
 | `docs/PRD.md`, `docs/REPOS.md` | Product requirements and a map of product checkouts |
 | `repos/` | Separate product Git checkouts, usually `repos/main/` or `repos/<name>/` |
 | `docs/tasks/`, `docs/BOARD.md` | Task records and an optional Board of links |
+| `docs/archive/index.jsonl` | Single index of archived Tasks; bodies live in root git history |
 | `docs/README.md` | Map of the other document folders |
 
 Each product checkout keeps its own contribution instructions, build, and tests. Start with the documents your project uses.

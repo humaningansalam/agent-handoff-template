@@ -100,6 +100,10 @@ def main() -> int:
                 **os.environ,
                 "claim": "Smoke reusable conclusion.",
                 "evidence": "repos/main/src/main.py",
+                "GIT_AUTHOR_NAME": "Template Check",
+                "GIT_AUTHOR_EMAIL": "template-check@example.test",
+                "GIT_COMMITTER_NAME": "Template Check",
+                "GIT_COMMITTER_EMAIL": "template-check@example.test",
             }
             result = subprocess.run(
                 ["bash", "-c", script],
