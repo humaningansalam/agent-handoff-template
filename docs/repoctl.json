@@ -5,5 +5,13 @@
     "docs/specs",
     "docs/architecture",
     "docs/adr"
-  ]
+  ],
+  "docs_files": {
+    "allowed_extensions": [
+      ".md",
+      ".json",
+      ".jsonl"
+    ],
+    "max_bytes": 1000000
+  }
 }
