@@ -16,7 +16,7 @@ git add .gitignore AGENTS.md CLAUDE.md .cursor docs repos/README.md
 git commit -m "Initialize workspace documents"
 ```
 
-`repoctl check` warns when the root git is missing, workspace documents are uncommitted, the root is not on `main`, extra local branches exist, or `.repoctl-state/` is tracked. Repoctl never commits automatically.
+`repoctl check` warns when the root git is missing, workspace documents are uncommitted, the root is not on `main`, extra local branches exist, `.repoctl-state/` is tracked, or derived `.repoctl-state/` patterns grow past the limits in `docs/repoctl.json`. Repoctl never commits automatically.
 
 ## Workspace structure
 

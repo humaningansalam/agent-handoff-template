@@ -5,5 +5,54 @@
     "docs/specs",
     "docs/architecture",
     "docs/adr"
-  ]
+  ],
+  "docs_files": {
+    "allowed_extensions": [
+      ".md",
+      ".json",
+      ".jsonl"
+    ],
+    "max_bytes": 1000000
+  },
+  "state_files": {
+    "max_graph_bytes": 536870912,
+    "max_temp_bytes": 52428800,
+    "max_temp_files": 100,
+    "temp_paths": [
+      "evidence",
+      "verification",
+      "browser-preview",
+      "graph-tools",
+      "quarantine",
+      "backups",
+      "task-backups",
+      "task-tmp",
+      "T-*",
+      "r*",
+      "physical-*",
+      "relay-*",
+      "h1-cutover",
+      "visual-audit",
+      "exact-verify",
+      "git-ready",
+      "reviews",
+      "ship",
+      "recovery",
+      "product-readiness*",
+      "browser",
+      "browser-font",
+      "browser-host",
+      "qa-inputs",
+      "worker-runs",
+      "worker-prompts",
+      "test-results",
+      "test-cleanup",
+      "repro",
+      "worktrees",
+      "verifications",
+      "product-review",
+      "field-gate",
+      "web-ai"
+    ]
+  }
 }

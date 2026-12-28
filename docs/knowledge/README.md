@@ -26,17 +26,24 @@ Use `--workspace` for a decision about the workspace itself. `--applies-to` name
 
 ## Verify and refresh
 
-Citations are recorded with a content hash. A note is stale when a cited file changes or disappears; check the observation before trusting it.
+A note is stale when a cited file changes or disappears; check the observation before trusting it.
 
 ```sh
 "$repoctl" --workspace-root . knowledge stale --repo-id main
 "$repoctl" --workspace-root . knowledge verify <ID> --repo-id main --accept
 "$repoctl" --workspace-root . knowledge replace <ID> --repo-id main --claim "$claim" --source "$evidence"
-"$repoctl" --workspace-root . knowledge deprecate <ID> --repo-id main --reason "Superseded"
 "$repoctl" --workspace-root . knowledge check --repo-id main
 "$repoctl" --workspace-root . knowledge status --repo-id main
 ```
 
-When a citation changes, compare the claim with the current source. If the conclusion still holds, run `knowledge verify --accept` to refresh the hashes and record `verified_at`. If it no longer holds, `knowledge replace` creates a new active record and marks the old one `superseded_by`; `knowledge deprecate` retires a record without replacement. Default queries exclude superseded and deprecated records. Keep history instead of deleting notes or copying stale claims forward.
+To retire a record without a replacement, add a note and pass its returned ID to `knowledge deprecate`:
+
+```sh
+record=$("$repoctl" --workspace-root . knowledge add --repo-id main --claim "Retire this note" --source "$evidence" --json)
+record_id=$(printf '%s' "$record" | python3 -c 'import json,sys; print(json.load(sys.stdin)["data"]["record"]["id"])')
+"$repoctl" --workspace-root . knowledge deprecate "$record_id" --repo-id main --reason "Superseded"
+```
+
+When a citation changes, compare the claim with the current source. If the conclusion still holds, run `knowledge verify --accept` to refresh the observation and record `verified_at`. If it no longer holds, `knowledge replace` creates a new active record and removes the old record; `knowledge deprecate` retires a record without replacement and removes its file. Git keeps the history, and `docs/knowledge/` holds only current records.
 
 To preview a Task promotion without writing, run `repoctl knowledge add --from-task <ID> --dry-run`. Task finish and resume still identify an authored `## Knowledge` section as the promotion candidate.
