@@ -35,7 +35,7 @@ Use Graph for cross-file dependencies, callers, impact, routes, and tests. Use `
 ../repoctl/scripts/repoctl --workspace-root . graph context "<ID>" --budget 800 --json
 ```
 
-Read freshness, completeness, coverage, and provider diagnostics in the result. Refresh a stale snapshot with the returned command. If coverage is partial or degraded, confirm with `rg` and source reads. Graph state under `.repoctl-state/` is derived; rebuild it with repoctl. See [Code navigation](docs/workflows/code-navigation.md).
+Read freshness, completeness, coverage, and provider diagnostics in the result. Refresh a stale snapshot with the returned command. If coverage is partial or degraded, confirm with `rg` and source reads. Graph state under `.repoctl-state/` is derived; rebuild it with repoctl and keep only its current files. Put one-off verification output in `/tmp` or an ignored run folder, not in `.repoctl-state`; remove it when the work is done. See [Code navigation](docs/workflows/code-navigation.md).
 
 ## Tasks and Knowledge
 
@@ -49,7 +49,7 @@ Archive finished Tasks with `repoctl task archive <ID>` or migrate legacy archiv
 
 ## Boundaries
 
-- Keep temporary artifacts in `/tmp` or an ignored run folder; keep conclusions in the Task and only documents in `docs/`.
+- Keep `.repoctl-state/` for repoctl's current derived state and caches; keep one-off temporary artifacts in `/tmp` or an ignored run folder and remove them when the work is done. Keep conclusions in the Task and only documents in `docs/`.
 - Write portable workspace-relative paths; keep secrets and credentials out of workspace documents.
 - Treat published git history as immutable; do not rewrite shared history.
 
